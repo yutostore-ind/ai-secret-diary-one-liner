@@ -20,6 +20,11 @@ if (LINE.length < 1 || LINE.length > 280) {
   throw new Error(`Line must be 1-280 characters, got ${LINE.length}`);
 }
 
+// One sentence only: exactly one sentence-ending full stop, no newline.
+if ((LINE.match(/\./g) ?? []).length !== 1 || LINE.includes('\n')) {
+  throw new Error('Line must be exactly one sentence');
+}
+
 try {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'entry.txt'), LINE, 'utf8');
